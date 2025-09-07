@@ -1,0 +1,83 @@
+/* index.css or main.css */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* styles/tailwind.css or styles/globals.css */
+@layer utilities {
+  .break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .page-break-before-always {
+    page-break-before: always;
+    break-before: page;
+  }
+}
+
+/* Enhanced PDF Export Styles with stronger page break control */
+@layer utilities {
+  /* Completely prevent content from breaking across pages */
+  .break-inside-avoid-page {
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+    display: inline-block !important; /* Forces the element to be treated as a single unit */
+    width: 100% !important;
+    margin-bottom: 1rem !important;
+  }
+
+  /* General avoid break class */
+  .break-inside-avoid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .page-break-before {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  /* Fix for bullet points alignment */
+  .pdf-list-fix li {
+    margin-left: 1.5rem !important;
+    position: relative !important;
+    padding-left: 0.5rem !important;
+    text-indent: -0.5rem !important;
+  }
+
+  /* Container for answers to ensure they stay together */
+  .answer-container {
+    display: inline-block !important;
+    width: 100% !important;
+  }
+
+  /* Ensure headers don't get cut off */
+  .pdf-header {
+    margin-top: 1rem !important;
+    padding-top: 0.5rem !important;
+  }
+
+  /* Adjust section spacing for better PDF layout */
+  .pdf-section {
+    margin-bottom: 1.5rem !important;
+    padding: 1rem !important;
+  }
+
+  /* Fix for layout issues on PDF */
+  .pdf-container {
+    width: 100% !important;
+    max-width: 8.27in !important; /* A4 width */
+    margin: 0 auto !important;
+  }
+
+  /* Prevent orphaned headers */
+  h1,
+  h2,
+  h3 {
+    break-after: avoid-page !important;
+    page-break-after: avoid !important;
+  }
+}
